@@ -65,14 +65,16 @@ class Assets {
 
 class Movie {
   final String title;
-  final String poster;
+  final String poster;       // asset local (puede estar vacío si se usa posterUrl)
+  final String? posterUrl;   // URL de red (TMDB, etc.)
   final String tag;
   final String meta;
   final double progress;
 
   const Movie({
     required this.title,
-    required this.poster,
+    this.poster = '',
+    this.posterUrl,
     required this.tag,
     required this.meta,
     this.progress = 0,
@@ -183,6 +185,126 @@ const List<Movie> maxOriginals = [
   ),
 ];
 
+// ── Catálogo extendido con posters de TMDB ───────────────────────────────────
+const _tmdb = 'https://image.tmdb.org/t/p/w500';
+
+const List<Movie> accionAventura = [
+  Movie(
+    title: 'The Dark Knight',
+    posterUrl: '$_tmdb/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
+    tag: 'DC',
+    meta: 'Acción • Crimen',
+  ),
+  Movie(
+    title: 'Mad Max: Fury Road',
+    posterUrl: '$_tmdb/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg',
+    tag: 'WB',
+    meta: 'Acción • Distopía',
+  ),
+  Movie(
+    title: 'Top Gun: Maverick',
+    posterUrl: '$_tmdb/62HCnUTziyWcpDaBO2i1DX17ljH.jpg',
+    tag: 'ACCIÓN',
+    meta: 'Drama • Pilotos',
+  ),
+  Movie(
+    title: 'Mission: Impossible',
+    posterUrl: '$_tmdb/qHRxi4HGS3OgJOUSfXZMQenBhiz.jpg',
+    tag: 'ESPÍAS',
+    meta: 'Espionaje • Thriller',
+  ),
+  Movie(
+    title: 'John Wick',
+    posterUrl: '$_tmdb/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg',
+    tag: 'HD',
+    meta: 'Acción • Neo-noir',
+  ),
+  Movie(
+    title: 'The Matrix',
+    posterUrl: '$_tmdb/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg',
+    tag: 'WB',
+    meta: 'Sci-Fi • Cyberpunk',
+  ),
+];
+
+const List<Movie> scienceFiction = [
+  Movie(
+    title: 'Interstellar',
+    posterUrl: '$_tmdb/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
+    tag: '4K UHD',
+    meta: 'Ciencia Ficción',
+  ),
+  Movie(
+    title: 'Arrival',
+    posterUrl: '$_tmdb/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg',
+    tag: 'SCI-FI',
+    meta: 'Drama • Extraterrestres',
+  ),
+  Movie(
+    title: 'Blade Runner 2049',
+    posterUrl: '$_tmdb/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg',
+    tag: 'CULTO',
+    meta: 'Distopía • Noir',
+  ),
+  Movie(
+    title: 'Dune',
+    posterUrl: '$_tmdb/d5NXSklXo0qyIYkgV94XAgMIckC.jpg',
+    tag: '4K',
+    meta: 'Épica • Sci-Fi',
+  ),
+  Movie(
+    title: 'The Martian',
+    posterUrl: '$_tmdb/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg',
+    tag: 'DRAMA',
+    meta: 'Supervivencia',
+  ),
+  Movie(
+    title: 'Gravity',
+    posterUrl: '$_tmdb/kZ2nZw8D681aphje8NKPhqBoj9o.jpg',
+    tag: 'WB',
+    meta: 'Thriller Espacial',
+  ),
+];
+
+const List<Movie> clasicosHBO = [
+  Movie(
+    title: 'The Godfather',
+    posterUrl: '$_tmdb/3bhkrj58Vtu7enYsLegHnDmni2.jpg',
+    tag: 'HBO',
+    meta: 'Drama • Crimen',
+  ),
+  Movie(
+    title: 'Schindler\'s List',
+    posterUrl: '$_tmdb/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg',
+    tag: 'CLÁSICO',
+    meta: 'Drama • Historia',
+  ),
+  Movie(
+    title: 'Pulp Fiction',
+    posterUrl: '$_tmdb/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg',
+    tag: 'CULTO',
+    meta: 'Crimen • Thriller',
+  ),
+  Movie(
+    title: 'Forrest Gump',
+    posterUrl: '$_tmdb/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg',
+    tag: 'DRAMA',
+    meta: 'Drama • Comedia',
+  ),
+  Movie(
+    title: 'The Shawshank Redemption',
+    posterUrl: '$_tmdb/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg',
+    tag: 'HBO',
+    meta: 'Drama • Carcelario',
+  ),
+  Movie(
+    title: 'Goodfellas',
+    posterUrl: '$_tmdb/aKuFiU82s5ISJpGZp7YkIr3kCUd.jpg',
+    tag: 'WB',
+    meta: 'Crimen • Mafia',
+  ),
+];
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -247,6 +369,21 @@ class _HomeScreenState extends State<HomeScreen> {
                   title: 'Originales y destacados de Max',
                   subtitle: 'Selección premium para continuar viendo',
                   items: maxOriginals,
+                ),
+                ContentCarousel(
+                  title: 'Acción & Aventura',
+                  subtitle: 'Adrenalina pura, sin parar',
+                  items: accionAventura,
+                ),
+                ContentCarousel(
+                  title: 'Ciencia Ficción',
+                  subtitle: 'El futuro en pantalla grande',
+                  items: scienceFiction,
+                ),
+                ContentCarousel(
+                  title: 'Clásicos HBO',
+                  subtitle: 'Las obras que definieron el cine',
+                  items: clasicosHBO,
                 ),
                 SizedBox(height: 70),
               ],
@@ -1134,18 +1271,7 @@ class MovieCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.asset(
-                      movie.poster,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        color: Colors.white.withOpacity(0.05),
-                        child: const Icon(
-                          Icons.movie_creation_outlined,
-                          color: Colors.white38,
-                          size: 44,
-                        ),
-                      ),
-                    ),
+                    _PosterImage(movie: movie),
 
                     Positioned.fill(
                       child: DecoratedBox(
@@ -1262,6 +1388,60 @@ class MovieCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Muestra el poster del movie: primero intenta URL de red, luego asset local.
+class _PosterImage extends StatelessWidget {
+  final Movie movie;
+  const _PosterImage({required this.movie});
+
+  static const _placeholder = Center(
+    child: Icon(Icons.movie_creation_outlined, color: Colors.white38, size: 44),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    // Prioridad: URL de red > asset local > placeholder
+    if (movie.posterUrl != null && movie.posterUrl!.isNotEmpty) {
+      return Image.network(
+        movie.posterUrl!,
+        fit: BoxFit.cover,
+        loadingBuilder: (_, child, progress) {
+          if (progress == null) return child;
+          return Container(
+            color: AppColors.card,
+            child: Center(
+              child: CircularProgressIndicator(
+                value: progress.expectedTotalBytes != null
+                    ? progress.cumulativeBytesLoaded / progress.expectedTotalBytes!
+                    : null,
+                color: AppColors.maxCyan,
+                strokeWidth: 2,
+              ),
+            ),
+          );
+        },
+        errorBuilder: (_, __, ___) {
+          // Si falla la red, intenta con asset
+          if (movie.poster.isNotEmpty) {
+            return Image.asset(movie.poster, fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => _placeholder);
+          }
+          return _placeholder;
+        },
+      );
+    }
+
+    if (movie.poster.isNotEmpty) {
+      return Image.asset(
+        movie.poster,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => _placeholder,
+      );
+    }
+
+    return _placeholder;
   }
 }
 
